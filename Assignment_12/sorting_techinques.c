@@ -1,133 +1,213 @@
-//Sorting techinques
-#include<stdio.h>
 
- int i,j,n, a[100];
+/*
+Sorting Techniques:
+1. Array Insertion
+2. Bubble Sort
+3. Selection Sort
+4. Insertion Sort
+5. Exit
+*/
 
-  //main function
+#include <stdio.h>
+#include <stdlib.h>
+
+int i, j, n, a[100];
+
+// Function declarations
+void insert();
+void bubble_sort();
+void selection_sort();
+void insertion_sort();
+
+// Main function
 int main()
 {
-	int choice,item;
-	char ch;
-	do
-	{
-		printf("\n___________Sorting Techinques____________\n");
-		printf("\n");
-		printf("1.INSERTION\n");
-		printf("2.BUBBLE SORT\n");
-		printf("3.SELECTION SORT\n");
-		printf("4.INSERTION SORT\n");
-		printf("5. EXIT\n");
-		printf("enter your choice: \n");
-		scanf("%d",&choice);
+    int choice;
+    char ch;
 
-		switch(choice)
-		{
-			case 1:
-				insert();
-				break;
-			case 2:
-				bubble_sort();
-				break;
-			case 3:
-				selection_sort();
-				break;
-			case 4:
-				insertion_sort();
-				break;
+    do
+    {
+        printf("\n___________Sorting Techniques____________\n");
+        printf("\n");
+        printf("1. INSERT ARRAY ELEMENTS\n");
+        printf("2. BUBBLE SORT\n");
+        printf("3. SELECTION SORT\n");
+        printf("4. INSERTION SORT\n");
+        printf("5. EXIT\n");
 
-			case 5:
-				exit(0);
-				break;
-			default:
-				printf("invalid choice\n");
-		}
-	printf("do you want to continue?(Y/N):");
-	scanf(" %c",&ch);
-	}
-	while(choice=='Y' || choice =='y');
-	printf("program ended \n");
-	return 0;
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                insert();
+                break;
+
+            case 2:
+                bubble_sort();
+                break;
+
+            case 3:
+                selection_sort();
+                break;
+
+            case 4:
+                insertion_sort();
+                break;
+
+            case 5:
+                printf("Program ended.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+
+        printf("\nDo you want to continue? (Y/N): ");
+        scanf(" %c", &ch);
+
+    } while(ch == 'Y' || ch == 'y');
+
+    printf("Program ended.\n");
+
+    return 0;
 }
 
-//array element insertion
+// Array element insertion
 void insert()
 {
-	int n;
-	printf("Enter size of an array:");
-	scanf("%d",&n);
-	printf("Enter array element\n");
-	for(i=0;i<n;i++)
-	{
-		scanf("%d",&a[i]);
-	}
-	for(i=0;i<n;i++)
-	{
-		printf("%d\t",a[i]);
-	}
-	printf("\n");
+    printf("Enter size of array: ");
+    scanf("%d", &n);
 
-	printf("Element inserted successfully\n");
+    if(n <= 0 || n > 100)
+    {
+        printf("Invalid array size!\n");
+        n = 0;
+        return;
+    }
+
+    printf("Enter array elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Array elements are:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d\t", a[i]);
+    }
+
+    printf("\nElements inserted successfully.\n");
 }
 
-//Bubble sorting
+// Bubble Sort
 void bubble_sort()
-{ int j;
-	printf("Bubble sorted:\n");
-	for(i=0;i<n;i++)
-	{
-		for(j=0;j<n-1;j++)
-		{
-			if(a[j]>a[j+1])
-		 {
-			 int temp=a[j];
-			 a[j]=a[j+1];
-			 a[j+1]=temp;
-		
-		 }
-
-		}
-		printf("%d\t",a[i]);
-	}
-}
-
-//Selection sorting
-int selection_sort(int a[], int n)
-{ int temp;
- printf("Selection sorted:\n");
-  for(i=0;i<n;i++)
-  {
-	  int min=i;
-	  for(j=i+1;j<n;j++)
-	  {
-		if(a[j]<a[min])
-		{
-			min=j;
-
-		}
-		temp=a[i];
-		a[i]=a[min];
-		a[min]=temp;
-	  }
-	  printf("%d\t",a[i]);
-  }
-}
-
-//Insertion Sorting
-int insertion_sort(int a[],int n)
 {
-	printf("Insertion sorted:\n");
-	for(i=1;i<n-1;i++)
-	{
-		int temp=a[i];
-		int j=i-1;
-		while((temp,a[j])&&(j>=0))
-		{
-			a[j+1]=a[j];
-			j=j-1;
-		}
-		a[j+1]=temp;
-		printf("%d\t",a[i]);
-	}
+    int temp;
+
+    if(n == 0)
+    {
+        printf("First insert array elements!\n");
+        return;
+    }
+
+    for(i = 0; i < n - 1; i++)
+    {
+        for(j = 0; j < n - 1 - i; j++)
+        {
+            if(a[j] > a[j + 1])
+            {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Bubble Sorted Array:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d\t", a[i]);
+    }
+
+    printf("\n");
 }
 
+// Selection Sort
+void selection_sort()
+{
+    int temp, min;
+
+    if(n == 0)
+    {
+        printf("First insert array elements!\n");
+        return;
+    }
+
+    for(i = 0; i < n - 1; i++)
+    {
+        min = i;
+
+        for(j = i + 1; j < n; j++)
+        {
+            if(a[j] < a[min])
+            {
+                min = j;
+            }
+        }
+
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+
+    printf("Selection Sorted Array:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d\t", a[i]);
+    }
+
+    printf("\n");
+}
+
+// Insertion Sort
+void insertion_sort()
+{
+    int temp;
+
+    if(n == 0)
+    {
+        printf("First insert array elements!\n");
+        return;
+    }
+
+    for(i = 1; i < n; i++)
+    {
+        temp = a[i];
+        j = i - 1;
+
+        while(j >= 0 && a[j] > temp)
+        {
+            a[j + 1] = a[j];
+            j--;
+        }
+
+        a[j + 1] = temp;
+    }
+
+    printf("Insertion Sorted Array:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d\t", a[i]);
+    }
+
+    printf("\n");
+}
 
